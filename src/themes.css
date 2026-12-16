@@ -1,0 +1,662 @@
+#shell[data-motion="false"] *,
+#shell[data-motion="false"] *:before {
+  animation: none !important;
+  transition: none !important;
+}
+.primary,
+.primary:hover {
+  color: var(--ink);
+}
+.hero[data-banner="custom"]:before {
+  display: none;
+}
+.custom-art {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: -2;
+  background: #10141d;
+}
+.hero:before,
+.custom-art {
+  filter: brightness(calc(1 - var(--shade, 0)));
+}
+.hero {
+  color: #fff;
+}
+.banner-grid:has(:nth-child(3)) {
+  grid-template-columns: repeat(3, 1fr);
+}
+.banner-grid:has(:nth-child(3)) img {
+  height: 108px;
+}
+.modal:has(.banner-grid) {
+  width: 530px;
+}
+.theme-actions {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  padding: 8px 10px;
+  border-radius: 12px;
+  background: #11151df7;
+  box-shadow: 0 4px 10px #0002;
+}
+.theme-actions .primary,
+.artwork .secondary {
+  padding: 8px 16px;
+}
+.theme-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+.theme-choice {
+  background: #1b1f27;
+  color: #c8cfdd;
+  border: 2px solid transparent;
+  display: block;
+  overflow: hidden;
+}
+.theme-choice[aria-pressed="true"] {
+  border-color: var(--a);
+  color: var(--bright);
+}
+.theme-choice > span {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 12px;
+}
+.sample {
+  position: relative;
+  height: 93px;
+  overflow: hidden;
+  background: #101217;
+}
+.sample > * {
+  position: absolute;
+  display: block;
+}
+.sample div {
+  height: 14%;
+  top: 0;
+  width: 100%;
+  background: #232a33;
+}
+.sample span {
+  top: 14%;
+  bottom: 0;
+  width: 23%;
+  background: #181d25;
+}
+.sample b {
+  top: 23%;
+  left: 28%;
+  width: 66%;
+  height: 49%;
+  border-radius: 5px;
+  background: url("/banner-knight.png") center/cover;
+}
+.sample em {
+  left: 28%;
+  bottom: 9%;
+  height: 11%;
+  width: 26%;
+  border-radius: 4px;
+  background: var(--a);
+}
+.sample.xp {
+  background: #ece9d8;
+}
+.sample.xp div,
+.xpbar {
+  background: linear-gradient(#6eafff, #0854e5 35%, #0444c9 85%, #09289d);
+}
+.sample.xp span {
+  background: #6486df;
+}
+.sample.xp b {
+  background:
+    radial-gradient(
+      ellipse 110% 65% at 30% 110%,
+      #4a8614 20%,
+      #90c944 98%,
+      transparent
+    ),
+    radial-gradient(ellipse 20% 11% at 60% 25%, white, transparent),
+    linear-gradient(#1e73df, #a9ddff);
+}
+.sample.xp em {
+  background: linear-gradient(#9dda54, #288515);
+}
+.sample.vista {
+  background: linear-gradient(145deg, #253f65, #0384a9, #183857);
+}
+.sample.vista div,
+.sample.vista span {
+  background: linear-gradient(
+    #efffff85,
+    #b5ecff1c 50%,
+    #051e397a 51%,
+    #dbffff35
+  );
+}
+.sample.vista b {
+  background:
+    radial-gradient(ellipse 100% 45% at 80% 0%, #ace850, transparent),
+    linear-gradient(155deg, #052948, #41e0cf, #025c87, #5c9c30);
+  border: 1px solid #cffaff85;
+}
+.sample.vista em {
+  background: linear-gradient(#fff, #62d2ee 50%, #1083cd 51%, #93e8ff);
+}
+.sample.retro,
+.sample.retro span {
+  background: #302a38;
+}
+.sample.retro div {
+  background: #16121d;
+  border-bottom: 2px solid #a699ac;
+}
+.sample.retro b {
+  border-radius: 0;
+  background:
+    repeating-linear-gradient(0deg, #0002 0 2px, transparent 2px 4px),
+    linear-gradient(#372365, #db7274 60%, #362640 60%);
+  box-shadow:
+    2px 2px #0b0b0b,
+    -2px -2px #a399ab;
+}
+.sample.retro em {
+  border-radius: 0;
+  background: #87d362;
+  box-shadow: 2px 2px black;
+}
+.palette {
+  gap: 13px;
+  padding-block: 14px;
+}
+.swatch {
+  height: 24px;
+  width: 24px;
+  border-radius: 50%;
+  border: 1px solid #ffffff30;
+}
+.swatch[aria-pressed="true"] {
+  box-shadow:
+    0 0 0 2px #12151d,
+    0 0 0 4px #edf2fc;
+}
+.palette input[type="color"] {
+  height: 31px;
+  width: 44px;
+  cursor: pointer;
+  padding: 1px;
+}
+.artwork > .row:first-child {
+  padding-bottom: 16px;
+  border-bottom: 1px solid #81879945;
+}
+.art-controls {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: 24px;
+}
+.art-preview {
+  background: #121826;
+  border-radius: 12px;
+  overflow: hidden;
+  aspect-ratio: 2/1;
+}
+.art-preview img,
+.art-preview video {
+  width: 100%;
+  height: 100%;
+}
+.art-controls label {
+  display: flex;
+  flex-direction: column;
+  margin-top: 10px;
+  gap: 6px;
+}
+.art-controls input {
+  padding: 0;
+}
+.art-controls select {
+  padding: 6px;
+}
+#shell[data-theme="xp"] {
+  font:
+    14px Tahoma,
+    sans-serif;
+  color: #162a55;
+  background: #ece9d8;
+  border: 3px solid #0649cd;
+  border-radius: 9px 9px 0 0;
+}
+#shell[data-theme="xp"] :is(.brand, header) {
+  background: linear-gradient(
+    #71aeff,
+    #135fef 15%,
+    #0851e3 42%,
+    #0748d0 85%,
+    #073ac2
+  );
+  height: 54px;
+  color: #fff;
+  text-shadow: 1px 1px #002e7f;
+  padding: 0 14px;
+  letter-spacing: 0;
+}
+#shell[data-theme="xp"] .brand {
+  margin-inline: -16px;
+  margin-bottom: 22px;
+  font-size: 18px;
+}
+#shell[data-theme="xp"] .brand small {
+  color: white;
+  margin-top: 0;
+}
+#shell[data-theme="xp"] header {
+  margin-bottom: 18px;
+}
+#shell[data-theme="xp"] h2 {
+  font-size: 20px;
+}
+#shell[data-theme="xp"] aside {
+  background: linear-gradient(#789bf2, #4162ba);
+  border-right: 1px solid #3d63b1;
+}
+#shell[data-theme="xp"] nav {
+  background: #d8e6ff;
+  border: 1px solid white;
+  border-radius: 6px;
+  overflow: hidden;
+}
+#shell[data-theme="xp"] nav button {
+  margin: 0;
+  border-radius: 0;
+  font-weight: 500;
+}
+#shell[data-theme="xp"] nav button:hover {
+  background: #edf5ff;
+}
+#shell[data-theme="xp"] nav .active {
+  background: linear-gradient(#fff, #a9c4ff) !important;
+  color: #003da2 !important;
+  font-weight: bold;
+}
+#shell[data-theme="xp"] :is(.card, .theme-choice, .theme-actions) {
+  background: #fffcf3;
+  border: 1px solid #9ab0d2;
+  border-radius: 6px;
+  color: #163677;
+  box-shadow: inset 1px 1px white;
+}
+#shell[data-theme="xp"] .theme-choice[aria-pressed="true"] {
+  outline: 3px solid #2177de;
+}
+#shell[data-theme="xp"] :is(button, small, strong, .updates, .accent, .tile) {
+  color: #123987;
+}
+#shell[data-theme="xp"] :is(.secondary, .square, .primary, .banner-option) {
+  color: #13274b;
+  background: linear-gradient(#fff, #ebe8dc 82%, #c6c0ab);
+  border: 1px solid #18417b;
+  box-shadow: inset 0 0 0 2px #fff;
+  border-radius: 4px;
+}
+#shell[data-theme="xp"] .banner-option[aria-pressed="true"] {
+  outline: 3px solid #3174ed;
+}
+#shell[data-theme="xp"] .primary {
+  box-shadow: inset 0 0 0 3px #87b9f6;
+}
+#shell[data-theme="xp"] .play {
+  background: linear-gradient(#98d95b, #3caa21 40%, #268517 85%, #5ab635);
+  box-shadow: inset 0 2px 4px #ccff99;
+  color: white;
+  border: 1px solid #175c18;
+  font-style: italic;
+  text-shadow: 1px 1px #154e11;
+  border-radius: 10px;
+}
+#shell[data-theme="xp"] .hero {
+  border-radius: 6px;
+  border: 3px solid white;
+  outline: 1px solid #849dbc;
+}
+#shell[data-theme="xp"]
+  :is(.profile, .profile small, .banner-picker, header button, .toast) {
+  color: white;
+}
+#shell[data-theme="xp"] header button {
+  width: 30px;
+  height: 30px;
+  background: linear-gradient(125deg, #99caff, #2268ea, #1550c2);
+  border-radius: 5px;
+  border: 1px solid white;
+}
+#shell[data-theme="xp"] header button:last-child {
+  background: linear-gradient(125deg, #ffb89f, #ef562d, #b92307);
+}
+#shell[data-theme="xp"] header > div {
+  gap: 4px;
+}
+#shell[data-theme="xp"] :is(input, select) {
+  background: #fff;
+  color: #151c30;
+  border: 1px solid #7f9db9;
+  border-radius: 2px;
+}
+#shell[data-theme="xp"] footer {
+  background: linear-gradient(#66a5ff, #2469e4 14%, #0a56cf 84%, #0946ae);
+  color: white;
+}
+#shell[data-theme="xp"] footer :is(button, small) {
+  color: white !important;
+  color: white;
+}
+#shell[data-theme="xp"] pre {
+  background: black;
+  color: #e5e5e5;
+}
+#shell[data-theme="xp"] .swatch[aria-pressed="true"] {
+  outline: 2px solid #245fd0;
+}
+#shell[data-theme="vista"] {
+  font:
+    600 14px "Segoe UI",
+    sans-serif;
+  background:
+    radial-gradient(ellipse at 65% 120%, #9ac446 0%, transparent 43%),
+    radial-gradient(ellipse at 15% 0%, #37bebb, transparent 50%),
+    linear-gradient(142deg, #145995, #081c39 45%, #005979 75%, #2b658a);
+  border: 1px solid #caf6ffad;
+}
+#shell[data-theme="vista"] aside {
+  background: linear-gradient(135deg, #f2ffff26, #02122b92 45%, #0e305380);
+  border-right: 1px solid #e6ffff63;
+}
+#shell[data-theme="vista"]
+  :is(.card, .theme-actions, .theme-choice, .hero, nav .active) {
+  border: 1px solid #cefbff8a;
+  box-shadow:
+    inset 0 1px 1px #ffffff52,
+    0 4px 13px #001d3f4a;
+  border-radius: 9px;
+}
+#shell[data-theme="vista"] :is(.card, .theme-actions, .theme-choice) {
+  background: linear-gradient(155deg, #315978de, #0d2544d9 48%, #132e48c9);
+  backdrop-filter: blur(26px);
+}
+#shell[data-theme="vista"] .modal {
+  background: #102f4a;
+}
+#shell[data-theme="vista"] :is(button, small, .updates, .brand small) {
+  color: #ecfaff;
+}
+#shell[data-theme="vista"]
+  :is(
+    .primary,
+    .secondary,
+    .square,
+    nav .active,
+    .theme-choice[aria-pressed="true"]
+  ) {
+  background:
+    linear-gradient(
+      #ffffff5c,
+      #ffffff1a 48%,
+      #0002 50%,
+      #0004 56%,
+      #ffffff1a 100%
+    ),
+    #1c669d !important;
+  color: white !important;
+  text-shadow: 0 1px 3px #00233e;
+  border: 1px solid #ddffffa3;
+  border-radius: 7px;
+  box-shadow:
+    inset 0 0 5px #a1ebff91,
+    0 1px 3px #08213d;
+}
+#shell[data-theme="vista"] button.primary.primary {
+  background:
+    linear-gradient(
+      #ffffff88,
+      #ffffff23 48%,
+      #04122e50 50%,
+      #0024274d 70%,
+      #ffffff30
+    ),
+    color-mix(in srgb, var(--a) 65%, #003451) !important;
+}
+#shell[data-theme="vista"] header > div {
+  gap: 0;
+  align-self: flex-start;
+}
+#shell[data-theme="vista"] header button {
+  background: linear-gradient(
+    #e7ffff77,
+    #ffffff14 50%,
+    #041b3c88 51%,
+    #588ab433
+  );
+  border-radius: 0;
+  border: 1px solid #ffffff66;
+  height: 28px;
+}
+#shell[data-theme="vista"] header button:last-child {
+  background: linear-gradient(#ffb49d, #d34a31 50%, #a62915 51%, #db5535);
+  width: 54px;
+  border-radius: 0 0 6px 0;
+}
+#shell[data-theme="vista"] h2 {
+  text-shadow: 0 0 15px #c9fcff;
+}
+#shell[data-theme="vista"] :is(input, select) {
+  background: #082742bf;
+  border-color: #a1dae173;
+}
+#shell[data-theme="retro"] {
+  font:
+    700 14px Consolas,
+    monospace;
+  background-color: #211c29;
+  background-image: repeating-linear-gradient(
+    0deg,
+    #ffffff04 0 2px,
+    transparent 2px 5px
+  );
+}
+#shell[data-theme="retro"] :is(aside, header, footer) {
+  background: #332d3d;
+  border-color: #100f13;
+}
+#shell[data-theme="retro"] header {
+  height: 58px;
+  border-bottom: 3px solid #141018;
+  margin-bottom: 18px;
+}
+#shell[data-theme="retro"]
+  :is(
+    button,
+    .card,
+    .hero,
+    input,
+    select,
+    .tags span,
+    .theme-actions,
+    .tile,
+    img,
+    .art-preview
+  ) {
+  border-radius: 0;
+}
+#shell[data-theme="retro"]
+  :is(
+    .card,
+    .hero,
+    .theme-choice,
+    .theme-actions,
+    .secondary,
+    .primary,
+    header button
+  ) {
+  border: 2px solid #100e14;
+  box-shadow:
+    inset 2px 2px #ffffff46,
+    inset -2px -2px #0006,
+    3px 3px #100e14;
+}
+#shell[data-theme="retro"]
+  :is(.card, .theme-choice, .theme-actions, .secondary, header button) {
+  background: #443b50;
+}
+#shell[data-theme="retro"]
+  :is(nav .active, .theme-choice[aria-pressed="true"]) {
+  outline: 2px solid var(--a);
+  outline-offset: -3px;
+}
+#shell[data-theme="retro"] :is(h1, h2, .brand, .play) {
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  text-shadow: 3px 3px #151122;
+}
+#shell[data-theme="retro"] .play {
+  text-shadow: none;
+}
+#shell[data-theme="retro"] :is(button:not(.primary), small, .updates) {
+  color: #e4d7ea;
+}
+#shell[data-theme="retro"] .hero:after {
+  background:
+    repeating-linear-gradient(0deg, #0002 0 2px, transparent 2px 5px),
+    linear-gradient(90deg, #190e29ef, #21133490 44%, transparent 78%);
+}
+#shell[data-theme="retro"] .theme-choice .sample {
+  border: 4px solid #292332;
+}
+#shell[data-theme="retro"] :is(input, select) {
+  background: #211d26;
+  color: #f0e9f2;
+}
+#shell[data-theme="retro"] pre {
+  color: var(--bright);
+}
+#shell .overlay {
+  z-index: 5;
+}
+#shell .toast {
+  z-index: 8;
+}
+#shell {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+}
+#shell[data-font="manrope"] {
+  font-family: "Manrope Variable", sans-serif;
+}
+#shell[data-font="tahoma"] {
+  font-family: Tahoma, sans-serif;
+}
+#shell[data-font="segoe"] {
+  font-family: "Segoe UI", sans-serif;
+}
+#shell[data-font="consolas"] {
+  font-family: Consolas, monospace;
+}
+.wallpaper {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  z-index: -1;
+  filter: blur(32px);
+  opacity: 0.27;
+  transform: scale(1.15);
+  pointer-events: none;
+}
+#shell[data-theme="xp"] .wallpaper {
+  opacity: 0.13;
+}
+#shell[data-theme="retro"] nav button.active {
+  background: var(--tint) !important;
+  color: var(--bright) !important;
+}
+#shell[data-theme="xp"] nav button.active {
+  box-shadow: inset 4px 0 var(--a);
+}
+#shell[data-theme="xp"] .accent {
+  color: #103882;
+}
+.appearance-font {
+  padding-inline: 12px;
+}
+#shell[data-theme="xp"] .theme-choice > span {
+  font-weight: bold;
+}
+@media (max-width: 1060px) {
+  #shell nav button {
+    gap: 7px;
+    font-size: 13px;
+  }
+  .palette {
+    gap: 10px;
+  }
+}
+.account-item .secondary.grow {
+  justify-content: flex-start;
+}
+.account-item .remove-nick {
+  padding: 13px;
+  border: 1px solid #8883;
+}
+.account-item .remove-nick:hover {
+  color: #ff7979;
+  background: #ff55551f;
+}
+#shell .remove-confirm {
+  background: #b62132;
+  color: white;
+  padding: 12px 16px;
+}
+.source-settings input {
+  width: 100%;
+  font-family: Consolas, monospace;
+}
+.source-settings small {
+  line-height: 1.45;
+}
+.source-settings .primary {
+  font-size: 13px;
+}
+#shell .launcher-badge {
+  padding: 7px 12px;
+  background: var(--a);
+  color: var(--ink);
+  font-size: 13px;
+  font-weight: 800;
+}
+#shell .version-button {
+  font-size: 12px;
+  gap: 6px;
+}
+.release-notes {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow: auto;
+  max-height: 180px;
+}
+.modal progress {
+  position: static;
+  height: 9px;
+  border-radius: 6px;
+  overflow: hidden;
+}
