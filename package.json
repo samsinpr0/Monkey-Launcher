@@ -1,6 +1,6 @@
 {
   "name": "monkey-launcher",
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "Monkey Launcher for Minecraft",
   "author": "samsinpr0",
   "main": "dist-electron/main.cjs",

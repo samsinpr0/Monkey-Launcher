@@ -39,7 +39,7 @@ if (url === "--init") {
     new URL(url).protocol !== "https:" ||
     new URL(url).username ||
     new URL(url).password ||
-    /drive\.google\.com\/.*folders\//.test(url)
+    new URL(url).host !== "github.com"
   )
     throw Error("Укажите HTTPS-ссылку на файл EXE");
   const key = await readFile(privateFile);
@@ -71,9 +71,7 @@ if (url === "--init") {
     Buffer.from(JSON.stringify(release)),
     key,
   ).toString("base64");
-  const out =
-    process.env.MONKEY_LAUNCHER_OUTPUT ||
-    resolve("release", "launcher-manifest.json");
+  const out = resolve("release", "launcher-manifest.json");
   await writeFile(out, JSON.stringify({ release, signature }, null, 2) + "\n");
   console.log("Манифест подписан:", out);
 }

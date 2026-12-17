@@ -6,7 +6,7 @@ import { pathToFileURL } from "node:url";
 import { existsSync } from "node:fs";
 import { mkdir, readdir, rename, copyFile, lstat } from "node:fs/promises";
 import { randomUUID } from "node:crypto";
-import { updateURL } from "./launcher/sources";
+import { restoreSource, updateURL } from "./launcher/sources";
 import { version as launcherVersion } from "../package.json";
 import { rm } from "node:fs/promises";
 import {
@@ -15,8 +15,6 @@ import {
   stageInstaller,
 } from "./launcher/self-update";
 import {
-  previousLauncher,
-  previousPack,
   launcherManifestUrl,
   manifestUrl,
 } from "../src/config/launcher.config";
@@ -63,8 +61,8 @@ const javaArchive = join(
 const settingsFile = join(root, "settings.json"),
   profilesFile = join(root, "profiles.json");
 let settings: Settings = {
-  launcherUpdates: { source: "default", https: "", drive: "" },
-  updates: { source: "default", https: "", drive: "" },
+  launcherUpdates: { source: "default", https: "" },
+  updates: { source: "default", https: "" },
   gradient: false,
   gradientEnd: "#3b82f6",
   gradientAngle: 120,
@@ -125,13 +123,8 @@ async function init() {
   );
   if (existsSync(settingsFile))
     settings = { ...settings, ...(await json<Settings>(settingsFile)) };
-  for (const [feed, old, url] of [
-    [settings.updates, previousPack, manifestUrl],
-    [settings.launcherUpdates, previousLauncher, launcherManifestUrl],
-  ] as const) {
-    if (url !== old && feed.source === "https" && feed.https === old)
-      feed.https = url;
-  }
+  settings.updates = restoreSource(settings.updates);
+  settings.launcherUpdates = restoreSource(settings.launcherUpdates);
   if (!profiles.some((p) => p.id === settings.active))
     settings.active = builtin;
   await save(settingsFile, settings);

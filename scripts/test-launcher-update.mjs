@@ -20,7 +20,7 @@ try {
     appId: "team.monkey.launcher",
     platform: "win32-x64",
     version: "1.5.0",
-    url: "https://example.org/update.exe",
+    url: "https://github.com/update.exe",
     size: bytes.length,
     sha256: createHash("sha256").update(bytes).digest("hex"),
     changelog: "Test",
@@ -52,20 +52,20 @@ try {
   );
   const settings = {
     lang: "ru",
-    updates: { source: "off", https: "", drive: "" },
+    updates: { source: "off", https: "" },
     launcherUpdates: {
-      source: "drive",
-      https: "",
-      drive: "https://drive.google.com/file/d/example_file_9999/view",
+      source: "https",
+      https: "https://github.com/test/manifest.json",
     },
   };
-  assert(launcherURL(settings).includes("id=example_file_9999"));
+  assert.equal(launcherURL(settings), settings.launcherUpdates.https);
   settings.launcherUpdates.source = "off";
   assert.equal(launcherURL(settings), "");
   const local = join(dir, "source.exe");
   writeFileSync(local, bytes);
   let downloaded = bytes;
-  globalThis.fetch = async (url) => {
+  globalThis.fetch = async (url, options) => {
+    assert.match(options.headers["User-Agent"], /^Monkey-Launcher\//);
     assert.equal(url, release.url);
     const res = new Response(downloaded);
     Object.defineProperty(res, "url", { value: url });

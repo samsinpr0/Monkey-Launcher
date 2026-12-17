@@ -2,7 +2,7 @@ import { readFile, mkdir, copyFile } from "node:fs/promises";
 import { resolve, join } from "node:path";
 import { existsSync } from "node:fs";
 
-const repo = process.argv[2] === "launcher" ? "samsinpr0/Monkey-Launcher" : "samsinpr0/Monkey-Pack";
+const repo = "samsinpr0/Monkey-Pack";
 const load = async (path) =>
   JSON.parse((await readFile(path, "utf8")).replace(/^\uFEFF/, ""));
 const action = process.argv[2];

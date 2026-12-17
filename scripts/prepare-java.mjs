@@ -13,7 +13,11 @@ function valid(b) {
 await mkdir(dir, { recursive: true });
 if (!valid(await readFile(dest).catch(() => Buffer.alloc(0)))) {
   console.log("Eclipse Temurin JRE", info.release, "Windows x64");
-  const res = await fetch(info.url, { signal: AbortSignal.timeout(180000) });
+  const { version } = JSON.parse(await readFile("package.json", "utf8"));
+  const res = await fetch(info.url, {
+    headers: { "User-Agent": "Monkey-Launcher/" + version },
+    signal: AbortSignal.timeout(180000),
+  });
   if (!res.ok || !res.url.startsWith("https://"))
     throw Error("Temurin HTTP " + res.status);
   const bytes = Buffer.from(await res.arrayBuffer());

@@ -38,8 +38,7 @@ export type LauncherRelease = {
 export type Settings = {
   launcherUpdates: Settings["updates"];
   updates: {
-    source: "default" | "drive" | "https" | "off";
-    drive: string;
+    source: "default" | "https" | "off";
     https: string;
   };
   gradient: boolean;

@@ -21,11 +21,19 @@ npm.cmd run dev
 
 ## Обновления
 
-- Адреса задаются в `src/config/launcher.config.ts` и `src/config/pack-source.json`. Перед выпуском собственного форка укажите свои каналы или отключите их пустыми строками. Не устанавливайте моды из недоверенных источников.
-- Для сборки на Google Диске разместите исходную папку с pack.json, mods и config в `git/Monkey-Pack/`, увеличьте packVersion и запустите `node scripts/drive-prepare.mjs`. Загрузите каталог версии из release/Google-Drive в папку Monkey Updates. В Google Apps Script вставьте scripts/drive-simple.gs и запустите publishMonkeyPack. Откройте игрокам доступ на чтение. Для последующих версий сохраняйте прежний файл modpack-manifest.json.
-- Для HTTPS используйте `npm.cmd run pack:manifest -- https://example.org/files/`. Сначала опубликуйте файлы, затем манифест. Лаунчер сверяет SHA-256 и размер.
+- Адреса задаются в `src/config/launcher.config.ts`. Перед выпуском собственного форка укажите свои каналы или отключите их пустыми строками. Не устанавливайте моды из недоверенных источников.
 - Публичный ключ издателя проверяет подписи обновлений лаунчера. Для независимой подписи форка подготовьте собственную пару Ed25519 в отдельном окружении. Скрипт `node scripts/launcher-release.mjs --init` требует отсутствия старого публичного и закрытого ключа. Не перезаписывайте ключи действующего проекта. Закрытый ключ остаётся за пределами репозитория. Для подписания готового EXE используйте `npm.cmd run launcher:manifest -- "https://example.org/setup.exe" "Описание изменений"`.
 
 ## Лицензия
 
 Код Monkey Launcher распространяется по лицензии MIT. Сторонние зависимости, Minecraft, моды и пользовательские изображения имеют собственные условия использования.
+
+
+## Каналы обновлений GitHub
+
+В настройках выберите «GitHub владельца» или прямую ссылку на JSON в GitHub. У каждого канала есть свой выключатель. Устаревшие источники при запуске заменяются адресами GitHub, отключённые каналы остаются выключенными.
+
+- Сборка — https://raw.githubusercontent.com/samsinpr0/Monkey-Pack/main/modpack-manifest.json
+- Лаунчер — https://github.com/samsinpr0/Monkey-Pack/releases/latest/download/launcher-manifest.json
+
+Лаунчер отправляет User-Agent в формате Monkey-Launcher/<версия из package.json> даже при перенаправлениях. Для проверки запустите node scripts/test-github.mjs --live. Для генерации манифеста в своём репозитории используйте npm.cmd run pack:manifest -- https://raw.githubusercontent.com/OWNER/REPO/main/ из корня проекта. Публикуйте только разрешённые к распространению файлы без личных настроек.

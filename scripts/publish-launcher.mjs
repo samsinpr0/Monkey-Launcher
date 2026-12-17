@@ -9,7 +9,7 @@ const json = async (p) => JSON.parse(await readFile(p, "utf8"));
 const { version } = await json("package.json");
 assert.match(version, /^\d+\.\d+\.\d+$/);
 const tag = "v" + version,
-  repo = "samsinpr0/Monkey-Launcher";
+  repo = "samsinpr0/Monkey-Pack";
 const folder = resolve("release/github", tag);
 const manifest = join(folder, "launcher-manifest.json");
 const { release: r, signature } = await json(manifest);
@@ -36,7 +36,9 @@ for await (const chunk of createReadStream(exe)) hash.update(chunk);
 assert.equal(hash.digest("hex"), r.sha256);
 console.log("OK: signature, version, size, SHA-256", tag);
 if (process.argv[2] === "--publish") {
-  const gh = resolve(".tools/gh-cli/bin/gh.exe");
+  const gh = (await import("node:fs")).existsSync(".tools/gh-cli/bin/gh.exe")
+    ? resolve(".tools/gh-cli/bin/gh.exe")
+    : "gh";
   const account = execFileSync(gh, ["api", "user", "--jq", ".login"], {
     encoding: "utf8",
   }).trim();

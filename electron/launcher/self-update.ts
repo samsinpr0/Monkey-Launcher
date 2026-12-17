@@ -7,7 +7,7 @@ import { Readable } from "node:stream";
 import type { LauncherRelease, Settings } from "../../src/types";
 import { launcherManifestUrl } from "../../src/config/launcher.config";
 import { publicKey } from "../../src/config/launcher-public.json";
-import { downloadURL, updateURL } from "./sources";
+import { githubFetch, downloadURL, updateURL } from "./sources";
 import { newer } from "./updater";
 
 export function launcherURL(s: Settings) {
@@ -55,7 +55,7 @@ export function verifyRelease(
   return r;
 }
 async function fetchFile(url: string, signal: AbortSignal) {
-  const response = await fetch(downloadURL(url), { cache: "no-store", signal });
+  const response = await githubFetch(url, signal);
   if (
     !response.ok ||
     !response.body ||

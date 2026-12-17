@@ -5,9 +5,12 @@ import { resolve, join } from "node:path";
 const root = resolve(process.argv[3] || "resources/bundled-pack");
 const meta = JSON.parse(await readFile(join(root, "pack.json"), "utf8"));
 const base = process.argv[2] || process.env.PACK_BASE_URL || meta.baseUrl;
-if (!base || new URL(base).protocol !== "https:")
+if (
+  !base ||
+  !/^https:\/\/(github\.com|raw\.githubusercontent\.com)\//.test(base)
+)
   throw Error(
-    "Укажите HTTPS URL каталога файлов: npm run pack:manifest -- https://host/pack/1.0.1/",
+    "Укажите HTTPS URL каталога файлов: npm run pack:manifest -- https://raw.githubusercontent.com/OWNER/REPO/main/",
   );
 const files = [];
 async function scan(dir) {
@@ -38,14 +41,11 @@ await scan("config");
 const { packVersion, minecraftVersion, loader, loaderVersion, changelog } =
   meta;
 await writeFile(
-  process.env.MONKEY_PACK_OUTPUT || join(root, "modpack-manifest.json"),
+  join(root, "modpack-manifest.json"),
   JSON.stringify(
     { packVersion, minecraftVersion, loader, loaderVersion, changelog, files },
     null,
     2,
   ) + "\n",
 );
-console.log(
-  process.env.MONKEY_PACK_OUTPUT || root + "/modpack-manifest.json",
-  files.length,
-);
+console.log(root + "/modpack-manifest.json", files.length);

@@ -21,7 +21,7 @@ const file = (path, value) => ({
   path,
   size: Buffer.byteLength(value),
   sha256: createHash("sha256").update(value).digest("hex"),
-  url: "https://example.org/" + path,
+  url: "https://raw.githubusercontent.com/" + path,
 });
 const originalFetch = globalThis.fetch;
 try {
@@ -72,7 +72,8 @@ try {
     assert.throws(() => validate({ ...m, files: [file(f, "x")] }));
   let calls = 0,
     broken = true;
-  globalThis.fetch = async (url) => {
+  globalThis.fetch = async (url, options) => {
+    assert.match(options.headers["User-Agent"], /^Monkey-Launcher\//);
     calls++;
     const res = new Response(broken && url.endsWith("b.jar") ? "bad" : "new");
     Object.defineProperty(res, "url", { value: url });
@@ -96,7 +97,7 @@ try {
   assert.equal(events.at(-1).done, 6);
   assert.equal(events.at(-1).total, 6);
   assert.equal(events.at(-1).seconds, 0);
-  assert.equal(events.at(-1).source, "example.org");
+  assert.equal(events.at(-1).source, "raw.githubusercontent.com");
   assert.equal(calls, 2);
   assert.equal(get("mods/a.jar.disabled"), "new");
   assert.equal(get("mods/b.jar"), "new");

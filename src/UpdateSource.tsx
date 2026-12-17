@@ -22,7 +22,7 @@ export function UpdateSource({
 }: Props) {
   const { source } = value;
   const file = launcher ? "launcher-manifest.json" : "modpack-manifest.json";
-  const custom = source === "drive" || source === "https";
+  const custom = source === "https";
   const enabled = custom || (source === "default" && owner);
   return (
     <section className="card form source-settings">
@@ -45,10 +45,9 @@ export function UpdateSource({
           }
         >
           <option value="default">
-            {t("Источник владельца", "Owner default")}
+            {t("GitHub владельца", "Owner GitHub")}
           </option>
-          <option value="drive">Google Drive</option>
-          <option value="https">HTTPS / GitHub</option>
+          <option value="https">GitHub URL</option>
           <option value="off">
             {t("Отключить обновления", "Disable updates")}
           </option>
@@ -73,29 +72,10 @@ export function UpdateSource({
             maxLength={4096}
             value={value[source]}
             onChange={(e) => onChange({ ...value, [source]: e.target.value })}
-            placeholder={
-              source === "drive"
-                ? t(
-                    "Ссылка на файл Google Диска или его ID",
-                    "Google Drive file URL or ID",
-                  )
-                : "https://…/" + file
-            }
+            placeholder={"https://raw.githubusercontent.com/…/" + file}
           />
           <small>
-            {source === "drive"
-              ? t(
-                  "Укажите публичный файл " +
-                    file +
-                    ". Нужен доступ на скачивание без входа. Папка или ZIP не подойдут.",
-                  "Use a public " +
-                    file +
-                    " file downloadable without sign-in. Folders and ZIPs are unsupported.",
-                )
-              : t(
-                  "Прямая ссылка на " + file + ".",
-                  "Direct URL to " + file + ".",
-                )}{" "}
+            {t("Прямая ссылка на " + file + ".", "Direct URL to " + file + ".")}{" "}
             {launcher
               ? t(
                   "Установщик должен соответствовать подписанному манифесту издателя.",
@@ -120,12 +100,11 @@ export function UpdateSource({
                   "Using the address in the launcher configuration.",
                 )
               : t(
-                  "Владелец пока не указал адрес. Можно выбрать Google Drive или HTTPS.",
-                  "No default address yet. Choose Google Drive or HTTPS.",
+                  "Владелец пока не указал адрес. Укажите ссылку GitHub.",
+                  "No default address yet. Choose a GitHub URL.",
                 )}
         </small>
       )}
     </section>
   );
 }
-

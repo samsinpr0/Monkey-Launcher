@@ -13,7 +13,7 @@ import { pipeline } from "node:stream/promises";
 import { join, dirname } from "node:path";
 import { createHash } from "node:crypto";
 import type { Manifest, Pack, Game } from "../../src/types";
-import { downloadURL } from "./sources";
+import { githubFetch, downloadURL } from "./sources";
 export const json = async <T>(p: string): Promise<T> =>
   JSON.parse(await readFile(p, "utf8"));
 export async function save(p: string, v: unknown) {
@@ -38,7 +38,7 @@ function https(url: string) {
   if (new URL(url).protocol !== "https:") throw Error("HTTPS required");
   return url;
 }
-export function validate(m: Manifest) {
+export function validate(m: Manifest, local = false) {
   if (
     !validGame(m) ||
     !/^\d{1,8}\.\d{1,8}\.\d{1,8}$/.test(m.packVersion) ||
@@ -68,16 +68,13 @@ export function validate(m: Manifest) {
       !/^([\da-f]{64})$/.test(f.sha256)
     )
       throw Error("Недопустимый файл: " + f.path);
-    downloadURL(f.url);
+    if (!local) downloadURL(f.url);
     seen.add(key);
   }
   return m;
 }
 async function request(url: string, timeout: number) {
-  const response = await fetch(downloadURL(url), {
-    signal: AbortSignal.timeout(timeout),
-    cache: "no-store",
-  });
+  const response = await githubFetch(url, AbortSignal.timeout(timeout));
   if (!response.ok || !response.body) throw Error("HTTP " + response.status);
   https(response.url);
   if (
@@ -145,7 +142,7 @@ export async function apply(
   bundle?: string,
   personal: string[] = [],
 ) {
-  validate(m);
+  validate(m, !!bundle);
   const old = [...(await list(root, "mods")), ...(await list(root, "config"))];
   const temp = await mkdtemp(join(dirname(root), ".update-")),
     stage = join(temp, "new");
